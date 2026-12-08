@@ -11,11 +11,9 @@
     * { box-sizing: border-box; }
     body { margin: 0; background: #f6f7fa; color: #20222b; }
     .wrap { max-width: 840px; margin: 0 auto; padding: 32px 22px 72px; }
-    header { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding-bottom: 20px; }
+    header { padding-bottom: 20px; }
     .brand { text-decoration: none; color: inherit; font-size: 22px; font-weight: 800; letter-spacing: -.7px; }
     .brand b { color: #ed3855; }
-    header nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
-    .language { color: #7e2942; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid #e2cad1; border-radius: 999px; padding: 6px 13px; }
     main { background: #fff; border: 1px solid #e9eaf0; border-radius: 22px; padding: clamp(24px, 5vw, 48px); box-shadow: 0 12px 38px rgba(25,23,38,.045); }
     h1 { font-size: clamp(28px, 5vw, 36px); letter-spacing: -.5px; margin: 0 0 4px; line-height: 1.3; }
     .date { color: #717686; font-size: 14px; margin: 0 0 26px; }
@@ -30,7 +28,6 @@
       body { background: #101014; color: #eeedf1; }
       main { background: #1a1b21; border-color: #34343c; box-shadow: none; }
       .date,footer { color: #a6a5b2; }
-      .language { color: #ff8aa0; border-color: #713b4b; }
       a { color: #ff839b; }
     }
   </style>
@@ -39,10 +36,6 @@
 <div class="wrap">
   <header>
     <a class="brand" href="./">EasyRecorder <b>●</b></a>
-    <nav aria-label="言語">
-      <a class="language" href="./" lang="en" hreflang="en">English</a>
-      <a class="language" href="./zh.html" lang="zh-CN" hreflang="zh-CN">简体中文</a>
-    </nav>
   </header>
   <main>
     <h1>プライバシーポリシー</h1>
@@ -92,7 +85,7 @@
     <h2>10. お問い合わせ</h2>
     <p>EasyRecorderのプライバシーに関するお問い合わせは、<a href="mailto:easyrecorder.support@proton.me">easyrecorder.support@proton.me</a>までメールでご連絡ください。</p>
   </main>
-  <footer>© 2026 EasyRecorder · <a href="./" lang="en" hreflang="en">English</a> · <a href="./zh.html" lang="zh-CN" hreflang="zh-CN">简体中文</a></footer>
+  <footer>© 2026 EasyRecorder</footer>
 </div>
 </body>
 </html>

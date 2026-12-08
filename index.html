@@ -7,6 +7,23 @@
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="EasyRecorder Privacy Policy: audio recording, on-device storage, system audio capture, transcription and in-app purchases.">
   <title>Privacy Policy · EasyRecorder</title>
+  <script>
+    const policyPages = new Map([
+      ["en", "./"],
+      ["zh", "./zh.html"],
+      ["ja", "./ja.html"],
+    ]);
+    const requestedLanguage = new URLSearchParams(location.search).get("lang");
+    const languages = requestedLanguage === null ? navigator.languages : [requestedLanguage];
+    const policyPage = languages.map(language => {
+      const tag = language.trim().toLowerCase().replace(/_/g, "-");
+      return policyPages.get(tag) ?? policyPages.get(tag.split("-")[0]);
+    }).find(Boolean);
+
+    if (policyPage && policyPage !== "./") {
+      location.replace(policyPage + location.hash);
+    }
+  </script>
   <style>
     :root {
       color-scheme: light dark;
@@ -25,13 +42,7 @@
       margin: 0 auto;
       padding: 32px 22px 72px;
     }
-    header {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      align-items: center;
-      padding-bottom: 20px;
-    }
+    header { padding-bottom: 20px; }
     .brand {
       text-decoration: none;
       color: inherit;
@@ -40,21 +51,6 @@
       letter-spacing: -.7px;
     }
     .brand b { color: #ed3855; }
-    header nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 6px;
-    }
-    .language {
-      color: #7e2942;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid #e2cad1;
-      border-radius: 999px;
-      padding: 6px 13px;
-    }
     main {
       background: #fff;
       border: 1px solid #e9eaf0;
@@ -111,10 +107,6 @@
         box-shadow: none;
       }
       .date, footer { color: #a6a5b2; }
-      .language {
-        color: #ff8aa0;
-        border-color: #713b4b;
-      }
       a { color: #ff839b; }
     }
   </style>
@@ -125,10 +117,6 @@
     <a class="brand" href="./">
       EasyRecorder <b>●</b>
     </a>
-    <nav aria-label="Languages">
-      <a class="language" href="./zh.html" lang="zh-CN" hreflang="zh-CN">简体中文</a>
-      <a class="language" href="./ja.html" lang="ja" hreflang="ja">日本語</a>
-    </nav>
   </header>
 
   <main>
@@ -318,12 +306,7 @@
     </p>
   </main>
 
-  <footer>
-    © 2026 EasyRecorder ·
-    <a href="./zh.html" lang="zh-CN">
-      简体中文
-    </a> · <a href="./ja.html" lang="ja" hreflang="ja">日本語</a>
-  </footer>
+  <footer>© 2026 EasyRecorder</footer>
 </div>
 </body>
 </html>
