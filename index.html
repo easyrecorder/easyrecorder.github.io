@@ -11,13 +11,18 @@
     const policyPages = new Map([
       ["en", "./"],
       ["zh", "./zh.html"],
+      ["zh-hant", "./zh-hant.html"],
       ["ja", "./ja.html"],
+      ["ko", "./ko.html"],
+      ["de", "./de.html"],
     ]);
     const requestedLanguage = new URLSearchParams(location.search).get("lang");
     const languages = requestedLanguage === null ? navigator.languages : [requestedLanguage];
     const policyPage = languages.map(language => {
       const tag = language.trim().toLowerCase().replace(/_/g, "-");
-      return policyPages.get(tag) ?? policyPages.get(tag.split("-")[0]);
+      const [code, variant] = tag.split("-");
+      const isTraditionalChinese = code === "zh" && ["hant", "tw", "hk", "mo"].includes(variant);
+      return policyPages.get(isTraditionalChinese ? "zh-hant" : code);
     }).find(Boolean);
 
     if (policyPage && policyPage !== "./") {
